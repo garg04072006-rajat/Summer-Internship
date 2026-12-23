@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1 - HTML, CSS &amp; Alert Button</title>
+  <style>
+    /* Basic CSS styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 700px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+
+    h1 {
+      color: #1e40af;
+      margin-top: 0;
+    }
+
+    h2 {
+      color: #2563eb;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      display: block;
+      margin: 16px 0;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 10px 18px;
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #15803d;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p><a href="index.html">&larr; Back to Home</a></p>
+
+    <!-- Headings and Paragraphs -->
+    <h1>Welcome to My First Webpage (Task 1)</h1>
+    <h2>About Web Development Basics</h2>
+    <p>
+      This is a simple beginner webpage created using HTML and styled with CSS.
+      It demonstrates headings, paragraphs, images, links, and an interactive button.
+    </p>
+
+    <!-- Image -->
+    <img src="sample1.svg" alt="Web Development Sample Banner">
+
+    <!-- Links -->
+    <p>
+      Useful Links:
+      <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a> |
+      <a href="task2.html">Go to Task 2</a>
+    </p>
+
+    <!-- Button showing Alert on click -->
+    <button onclick="showAlert()">Click Me for Alert</button>
+  </div>
+
+  <script>
+    function showAlert() {
+      alert("Hello! Button clicked successfully. Task 1 completed!");
+    }
+  </script>
+</body>
+</html>

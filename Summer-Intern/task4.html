@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4 - Portfolio, To-Do (localStorage) &amp; Product Listing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    header a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 14px;
+      font-size: 14px;
+    }
+
+    header a:hover {
+      color: #fff;
+    }
+
+    .section {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+
+    .project-grid,
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .mini-card {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .mini-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    input,
+    select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 8px 14px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <strong>Task 4: Portfolio, To-Do App &amp; Product Listing</strong>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#todo">To-Do App</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- 1. Portfolio Section: About, Projects, Contact -->
+    <section class="section" id="about">
+      <h2>Portfolio - About Me</h2>
+      <p>
+        Hi! I am a Summer Web Development Intern learning HTML, CSS, JavaScript, and responsive design.
+        My main final project is <strong>KhataX</strong>, alongside these internship practice modules.
+      </p>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="mini-card">
+          <img src="sample2.svg" alt="KhataX Project">
+          <h3>KhataX (Main Project)</h3>
+          <p>Simple digital ledger and expense tracking web application.</p>
+        </div>
+        <div class="mini-card">
+          <img src="sample1.svg" alt="Portfolio Project">
+          <h3>Responsive Portfolio</h3>
+          <p>Clean multi-section webpage using CSS Grid and Flexbox.</p>
+        </div>
+        <div class="mini-card">
+          <img src="sample3.svg" alt="API & Store Demo">
+          <h3>Store &amp; Notes App</h3>
+          <p>Interactive product filter/sort and localStorage notes manager.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. To-Do / Notes App with localStorage -->
+    <section class="section" id="todo">
+      <h2>To-Do / Notes App (localStorage)</h2>
+      <div class="row">
+        <input type="text" id="todoInput" placeholder="Enter a task or note..." style="flex: 1;">
+        <button type="button" onclick="addTodo()">Save Task</button>
+      </div>
+      <ul id="todoList"></ul>
+    </section>
+
+    <!-- 3. Product Listing Page (Filter & Sorting) -->
+    <section class="section" id="products">
+      <h2>Product Listing (Filter &amp; Sort)</h2>
+      <div class="row">
+        <select id="categoryFilter" onchange="renderProducts()">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Books">Books</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="default">Sort: Default</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="az">Name: A to Z</option>
+        </select>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <!-- Portfolio Contact -->
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <p>Email: intern@example.com | GitHub: github.com/username</p>
+      <p><a href="task5.html">Proceed to Task 5 (Final Capstone) &rarr;</a></p>
+    </section>
+  </div>
+
+  <script>
+    // --- To-Do App using localStorage ---
+    const STORAGE_KEY = "intern_task4_todos";
+    let todos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+      { text: "Complete Task 1 to 4", done: true },
+      { text: "Take screenshots for report", done: false }
+    ];
+
+    function saveTodos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ text: text, done: false });
+      input.value = "";
+      saveTodos();
+    }
+
+    function toggleTodo(index) {
+      todos[index].done = !todos[index].done;
+      saveTodos();
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      saveTodos();
+    }
+
+    function renderTodos() {
+      const list = document.getElementById("todoList");
+      list.innerHTML = "";
+      todos.forEach(function (item, idx) {
+        const li = document.createElement("li");
+        li.className = "todo-item";
+
+        const span = document.createElement("span");
+        span.textContent = item.text;
+        span.style.cursor = "pointer";
+        if (item.done) span.className = "done";
+        span.onclick = function () { toggleTodo(idx); };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = function () { deleteTodo(idx); };
+
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    // --- Product Listing (Filter & Sort) ---
+    const products = [
+      { name: "Wireless Mouse", category: "Electronics", price: 599 },
+      { name: "HTML & CSS Guide", category: "Books", price: 350 },
+      { name: "Laptop Stand", category: "Accessories", price: 899 },
+      { name: "USB Keyboard", category: "Electronics", price: 799 },
+      { name: "JavaScript Handbook", category: "Books", price: 499 },
+      { name: "Backpack Sleeve", category: "Accessories", price: 450 }
+    ];
+
+    function renderProducts() {
+      const category = document.getElementById("categoryFilter").value;
+      const sortBy = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("productGrid");
+
+      let filtered = products.filter(function (p) {
+        return category === "All" || p.category === category;
+      });
+
+      if (sortBy === "low") {
+        filtered.sort(function (a, b) { return a.price - b.price; });
+      } else if (sortBy === "high") {
+        filtered.sort(function (a, b) { return b.price - a.price; });
+      } else if (sortBy === "az") {
+        filtered.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      }
+
+      grid.innerHTML = "";
+      filtered.forEach(function (p) {
+        const div = document.createElement("div");
+        div.className = "mini-card";
+        div.innerHTML =
+          "<h3>" + p.name + "</h3>" +
+          "<p>Category: " + p.category + "</p>" +
+          "<p><strong>Rs. " + p.price + "</strong></p>";
+        grid.appendChild(div);
+      });
+    }
+
+    renderTodos();
+    renderProducts();
+  </script>
+</body>
+</html>

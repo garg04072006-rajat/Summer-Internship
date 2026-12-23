@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 - Media Queries, Quiz, Carousel &amp; Public API</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .top-bar a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin-left: 12px;
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #0369a1;
+    }
+
+    /* Carousel */
+    .carousel-box {
+      text-align: center;
+    }
+
+    .carousel-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .carousel-controls {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      padding: 8px 14px;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #0369a1;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    .quiz-result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #15803d;
+    }
+
+    /* Public API List */
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .api-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    .api-item h3 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .api-item p {
+      margin: 0;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Media Queries for Tablet and Mobile */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .full-width {
+        grid-column: span 1;
+      }
+      .api-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .top-bar a {
+        margin-left: 0;
+        margin-right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <strong>Task 3: Responsive Design, Quiz, Carousel &amp; API</strong>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="task2.html">Task 2</a>
+        <a href="task4.html">Task 4</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Image Carousel -->
+      <section class="card carousel-box">
+        <h2>Image Carousel</h2>
+        <img id="carouselImg" src="sample1.svg" alt="Carousel Slide">
+        <p id="carouselCaption">Slide 1: Web Development Basics</p>
+        <div class="carousel-controls">
+          <button type="button" onclick="prevSlide()">&larr; Prev</button>
+          <button type="button" onclick="nextSlide()">Next &rarr;</button>
+        </div>
+      </section>
+
+      <!-- Simple Quiz -->
+      <section class="card">
+        <h2>Quick Web Dev Quiz</h2>
+        <form id="quizForm">
+          <p><strong>1. Which HTML tag creates a clickable link?</strong></p>
+          <label class="quiz-option"><input type="radio" name="q1" value="a"> &lt;a&gt;</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="p"> &lt;p&gt;</label>
+
+          <p><strong>2. Which CSS rule makes a design responsive to screen size?</strong></p>
+          <label class="quiz-option"><input type="radio" name="q2" value="media"> @media</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="font"> @font-face</label>
+
+          <p><strong>3. Which JS method fetches data from an API?</strong></p>
+          <label class="quiz-option"><input type="radio" name="q3" value="fetch"> fetch()</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="alert"> alert()</label>
+
+          <button type="button" onclick="checkQuiz()">Check Score</button>
+          <p id="quizResult" class="quiz-result"></p>
+        </form>
+      </section>
+
+      <!-- Public API Fetch -->
+      <section class="card full-width">
+        <h2>Fetch Data from Public API</h2>
+        <p>Click the button below to load user data from JSONPlaceholder Public API:</p>
+        <button type="button" onclick="loadUsers()">Load Users from API</button>
+        <span id="apiStatus" style="margin-left: 10px; font-size: 14px;"></span>
+        <div id="apiData" class="api-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Image Carousel Logic
+    const slides = [
+      { src: "sample1.svg", caption: "Slide 1: Web Development Basics" },
+      { src: "sample2.svg", caption: "Slide 2: KhataX Ledger & UI Demo" },
+      { src: "sample3.svg", caption: "Slide 3: Responsive & Fast Web App" }
+    ];
+    let currentSlide = 0;
+
+    function updateCarousel() {
+      document.getElementById("carouselImg").src = slides[currentSlide].src;
+      document.getElementById("carouselCaption").textContent = slides[currentSlide].caption;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+    // Quiz Logic
+    function checkQuiz() {
+      let score = 0;
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+
+      if (q1 && q1.value === "a") score++;
+      if (q2 && q2.value === "media") score++;
+      if (q3 && q3.value === "fetch") score++;
+
+      document.getElementById("quizResult").textContent = "Your Score: " + score + " / 3";
+    }
+
+    // Public API Fetch Logic
+    async function loadUsers() {
+      const status = document.getElementById("apiStatus");
+      const container = document.getElementById("apiData");
+      status.textContent = "Loading...";
+      container.innerHTML = "";
+
+      try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users?_limit=4");
+        if (!response.ok) {
+          throw new Error("API request failed");
+        }
+        const users = await response.json();
+        status.textContent = "Loaded from Public API!";
+        renderUsers(users);
+      } catch (err) {
+        status.textContent = "Offline fallback shown (check internet for live API).";
+        renderUsers([
+          { name: "Aarav Sharma", email: "aarav@example.com", company: { name: "TechLabs" } },
+          { name: "Priya Verma", email: "priya@example.com", company: { name: "WebWorks" } }
+        ]);
+      }
+    }
+
+    function renderUsers(users) {
+      const container = document.getElementById("apiData");
+      users.forEach(function (user) {
+        const div = document.createElement("div");
+        div.className = "api-item";
+        div.innerHTML =
+          "<h3>" + user.name + "</h3>" +
+          "<p>Email: " + user.email + "</p>" +
+          "<p>Company: " + (user.company ? user.company.name : "N/A") + "</p>";
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>

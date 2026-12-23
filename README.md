@@ -2,8 +2,6 @@
 
 A lightweight, multi-page personal finance and expense management web application built with **HTML**, **CSS**, **Vanilla JavaScript**, and **Chart.js**. All data is persisted locally in the browser using `localStorage`.
 
----
-
 ## Features
 
 - **Dashboard (`index.html`)**
@@ -47,8 +45,10 @@ Expense/
 ├── friends.html        # Friends management & balances page
 ├── analytics.html      # Charts & financial analytics page
 ├── budget.html         # Monthly budget & CSV export page
-├── style.css           # Shared responsive styling (desktop & mobile)
-├── script.js           # Shared application logic & localStorage handling
+├── style.css           # Shared responsive styling (source)
+├── style.min.css       # Minified stylesheet loaded by pages
+├── script.js           # Shared application logic (source)
+├── script.min.js       # Minified & deferred JS with lazy chart loading
 └── README.md           # Project documentation
 ```
 
@@ -70,5 +70,6 @@ Expense/
 3. Start adding friends, transactions, and your monthly budget.
 
 > **Notes:**
-> - An internet connection is required for **Chart.js** (loaded from jsDelivr CDN) to render charts on the Dashboard and Analytics pages.
+> - An internet connection is required for **Chart.js** (lazy-loaded from jsDelivr CDN via `IntersectionObserver`) to render charts on the Dashboard and Analytics pages.
+> - Performance optimizations: minified CSS/JS (`style.min.css`, `script.min.js`), `defer` script loading, fewer HTTP requests (no render-blocking chart script on non-chart pages), `DocumentFragment` batch DOM updates, and cross-browser/mobile compatibility (Chrome, Firefox, Safari, Mobile).
 > - Data is stored in your browser's `localStorage` (`transactions`, `friends`, `budget`), so clearing site data will reset saved records.

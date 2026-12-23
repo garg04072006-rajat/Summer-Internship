@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+  <rect width="600" height="320" fill="#fef3c7" rx="12"/>
+  <rect x="40" y="40" width="520" height="240" fill="#ffffff" rx="10" stroke="#d97706" stroke-width="3"/>
+  <polygon points="130,90 175,180 85,180" fill="#fbbf24"/>
+  <rect x="205" y="105" width="290" height="22" rx="6" fill="#b45309"/>
+  <rect x="205" y="142" width="220" height="14" rx="5" fill="#fcd34d"/>
+  <rect x="205" y="168" width="160" height="14" rx="5" fill="#fde68a"/>
+  <text x="300" y="250" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#78350f" text-anchor="middle">Responsive &amp; Fast Web App</text>
+</svg>

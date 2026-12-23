@@ -3,6 +3,8 @@ let friends = JSON.parse(localStorage.getItem("friends")) || [];
 let budget = Number(localStorage.getItem("budget")) || 0;
 let editingId = null;
 let charts = {};
+let chartLibPromise = null;
+let chartObserverInitialized = false;
 
 const $ = id => document.getElementById(id);
 
@@ -43,8 +45,68 @@ function updateAll() {
     displayFriends();
     updateBudget();
 
-    if ($("dashChart")) updateDashboardChart();
-    if ($("barChart") || $("pieChart")) updateCharts();
+    if ($("dashChart") || $("barChart") || $("pieChart")) {
+        initLazyCharts();
+    }
+}
+
+function loadChartLibrary() {
+    if (typeof Chart !== "undefined") return Promise.resolve();
+    if (chartLibPromise) return chartLibPromise;
+
+    chartLibPromise = new Promise((resolve, reject) => {
+        let script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/chart.js";
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+
+    return chartLibPromise;
+}
+
+function renderVisibleCharts() {
+    loadChartLibrary()
+        .then(() => {
+            if ($("dashChart")) updateDashboardChart();
+            if ($("barChart") || $("pieChart")) updateCharts();
+        })
+        .catch(() => {
+            // Keep app functional even when offline
+        });
+}
+
+function initLazyCharts() {
+    if (typeof Chart !== "undefined") {
+        if ($("dashChart")) updateDashboardChart();
+        if ($("barChart") || $("pieChart")) updateCharts();
+        return;
+    }
+
+    if (chartObserverInitialized) return;
+
+    let targets = ["dashChart", "barChart", "pieChart"]
+        .map(id => $(id))
+        .filter(Boolean);
+
+    if (!targets.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+        chartObserverInitialized = true;
+        renderVisibleCharts();
+        return;
+    }
+
+    chartObserverInitialized = true;
+    let observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+            observer.disconnect();
+            renderVisibleCharts();
+        }
+    }, { rootMargin: "120px" });
+
+    targets.forEach(el => observer.observe(el));
 }
 
 function displayRecent() {
@@ -58,6 +120,8 @@ function displayRecent() {
         recentList.textContent = "No transactions yet.";
         return;
     }
+
+    let frag = document.createDocumentFragment();
 
     recent.forEach(t => {
         let row = document.createElement("div");
@@ -78,8 +142,10 @@ function displayRecent() {
 
         row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee;gap:10px;";
         row.append(info, amount);
-        recentList.append(row);
+        frag.append(row);
     });
+
+    recentList.append(frag);
 }
 
 function displayTransactions() {
@@ -101,6 +167,7 @@ function displayTransactions() {
     });
 
     listEl.innerHTML = "";
+    let frag = document.createDocumentFragment();
 
     filtered.forEach(t => {
         let tr = document.createElement("tr");
@@ -133,8 +200,10 @@ function displayTransactions() {
         action.append(edit, del);
         tr.append(action);
 
-        listEl.append(tr);
+        frag.append(tr);
     });
+
+    listEl.append(frag);
 }
 
 if ($("search")) $("search").oninput = displayTransactions;
@@ -354,7 +423,7 @@ function resetForm() {
 }
 
 function createChart(id, config) {
-    if (!$(id)) return;
+    if (!$(id) || typeof Chart === "undefined") return;
     if (charts[id]) charts[id].destroy();
     charts[id] = new Chart($(id), config);
 }

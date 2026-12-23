@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - Form Validation, Flexbox/Grid &amp; Dynamic List</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Flexbox Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      max-width: 1000px;
+      margin: 0 auto 20px auto;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 14px;
+      font-size: 14px;
+    }
+
+    /* Responsive Grid Layout */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .box {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1d4ed8;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 9px 15px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .success {
+      color: #16a34a;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* Dynamic List */
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-row input {
+      margin-top: 0;
+    }
+
+    .add-row button {
+      margin-top: 0;
+      white-space: nowrap;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 14px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .remove-btn {
+      margin-top: 0;
+      background-color: #dc2626;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .remove-btn:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <!-- Flexbox Layout Header -->
+  <header class="navbar">
+    <strong>Task 2: Intermediate Web Concepts</strong>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="task1.html">Task 1</a>
+      <a href="task3.html">Task 3</a>
+    </nav>
+  </header>
+
+  <!-- CSS Grid Layout -->
+  <main class="grid-container">
+    <!-- Section 1: Contact Form + JS Validation -->
+    <section class="box">
+      <h2>Contact Form</h2>
+      <form id="contactForm" novalidate>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="example@mail.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="3" placeholder="Write your message"></textarea>
+
+        <button type="submit">Submit</button>
+        <p id="formFeedback"></p>
+      </form>
+    </section>
+
+    <!-- Section 2: Dynamic List (Add / Remove) -->
+    <section class="box">
+      <h2>Dynamic Item List</h2>
+      <div class="add-row">
+        <input type="text" id="itemInput" placeholder="Add a skill or gallery item">
+        <button type="button" onclick="addItem()">Add</button>
+      </div>
+      <ul id="dynamicList">
+        <li>
+          <span>HTML &amp; CSS Basics</span>
+          <button type="button" class="remove-btn" onclick="removeItem(this)">Remove</button>
+        </li>
+        <li>
+          <span>JavaScript DOM</span>
+          <button type="button" class="remove-btn" onclick="removeItem(this)">Remove</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // JavaScript Form Validation
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name.length < 2) {
+        formFeedback.className = "error";
+        formFeedback.textContent = "Please enter a valid name (at least 2 characters).";
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        formFeedback.className = "error";
+        formFeedback.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      if (message.length < 5) {
+        formFeedback.className = "error";
+        formFeedback.textContent = "Please enter a message (at least 5 characters).";
+        return;
+      }
+
+      formFeedback.className = "success";
+      formFeedback.textContent = "Form submitted successfully! Thank you, " + name + ".";
+      contactForm.reset();
+    });
+
+    // Dynamic List Add / Remove
+    function addItem() {
+      const input = document.getElementById("itemInput");
+      const text = input.value.trim();
+      if (!text) {
+        alert("Please enter an item name first.");
+        return;
+      }
+
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "remove-btn";
+      btn.textContent = "Remove";
+      btn.onclick = function () {
+        removeItem(btn);
+      };
+
+      li.appendChild(span);
+      li.appendChild(btn);
+      document.getElementById("dynamicList").appendChild(li);
+      input.value = "";
+    }
+
+    function removeItem(buttonElement) {
+      const li = buttonElement.parentElement;
+      li.remove();
+    }
+  </script>
+</body>
+</html>
