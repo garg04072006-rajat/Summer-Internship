@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhataX - Add Transaction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>KhataX<span>.</span></h2>
+    <p class="small">FINANCE MANAGER</p>
+
+    <a class="nav" href="index.html">▦ Dashboard</a>
+    <a class="nav" href="transactions.html">↔ Transactions</a>
+    <a class="nav active" href="add.html">＋ Add Transaction</a>
+    <a class="nav" href="friends.html">◈ Friends</a>
+    <a class="nav" href="analytics.html">▥ Analytics</a>
+    <a class="nav" href="budget.html">◉ Budget & Reports</a>
+
+    <div class="side-bottom">Personal Finance<br>Management System</div>
+</aside>
+
+<main>
+<header>
+    <div>
+        <h1 id="pageTitle">Add Transaction</h1>
+        <p>Welcome back! Here's your financial overview.</p>
+    </div>
+    <button class="theme" id="themeBtn">☾ Theme</button>
+</header>
+
+<!-- ADD TRANSACTION -->
+<section class="page active" id="add">
+    <div class="form-panel">
+        <h2 id="formTitle">Add New Transaction</h2>
+        <p>Enter your income or expense details below.</p>
+
+        <form id="transactionForm">
+            <label>Transaction Title</label>
+            <input id="title" placeholder="e.g. Shopping" required>
+
+            <label>Amount (₹)</label>
+            <input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+            <label>Friend / Person</label>
+            <select id="friend">
+                <option value="Self">Self (Personal)</option>
+            </select>
+
+            <label>Transaction Type</label>
+            <select id="type">
+                <option value="Expense">Debit</option>
+                <option value="Income">Credit</option>
+            </select>
+
+            <label>Category</label>
+            <select id="category">
+                <option>Food</option>
+                <option>Shopping</option>
+                <option>Travel</option>
+                <option>Education</option>
+                <option>Salary</option>
+                <option>Entertainment</option>
+                <option>Bills</option>
+                <option>Other</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" id="date" required>
+
+            <button type="submit" id="submitBtn">Save Transaction</button>
+            <button type="button" class="outline" onclick="resetForm()">Cancel</button>
+        </form>
+    </div>
+</section>
+
+<footer>© 2026 FinTrack | Personal Finance Manager</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

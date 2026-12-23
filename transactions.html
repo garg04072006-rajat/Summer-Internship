@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhataX - Transactions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>KhataX<span>.</span></h2>
+    <p class="small">FINANCE MANAGER</p>
+
+    <a class="nav" href="index.html">▦ Dashboard</a>
+    <a class="nav active" href="transactions.html">↔ Transactions</a>
+    <a class="nav" href="add.html">＋ Add Transaction</a>
+    <a class="nav" href="friends.html">◈ Friends</a>
+    <a class="nav" href="analytics.html">▥ Analytics</a>
+    <a class="nav" href="budget.html">◉ Budget & Reports</a>
+
+    <div class="side-bottom">Personal Finance<br>Management System</div>
+</aside>
+
+<main>
+<header>
+    <div>
+        <h1 id="pageTitle">Transactions</h1>
+        <p>Welcome back! Here's your financial overview.</p>
+    </div>
+    <button class="theme" id="themeBtn">☾ Theme</button>
+</header>
+
+<!-- TRANSACTIONS -->
+<section class="page active" id="transactions">
+    <div class="panel">
+        <div class="section-head">
+            <h2>All Transactions</h2>
+            <button onclick="window.location.href='add.html'">＋ New Transaction</button>
+        </div>
+
+        <div class="filter-row">
+            <input id="search" placeholder="Search transactions...">
+
+            <select id="typeFilter">
+                <option value="All">All Types</option>
+                <option value="Income">Credit</option>
+                <option value="Expense">Debit</option>
+            </select>
+
+            <select id="friendFilter">
+                <option value="All">All Friends</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Friend</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionList"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<footer>© 2026 FinTrack | Personal Finance Manager</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

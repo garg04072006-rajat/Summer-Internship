@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhataX - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>KhataX<span>.</span></h2>
+    <p class="small">FINANCE MANAGER</p>
+
+    <a class="nav active" href="index.html">▦ Dashboard</a>
+    <a class="nav" href="transactions.html">↔ Transactions</a>
+    <a class="nav" href="add.html">＋ Add Transaction</a>
+    <a class="nav" href="friends.html">◈ Friends</a>
+    <a class="nav" href="analytics.html">▥ Analytics</a>
+    <a class="nav" href="budget.html">◉ Budget & Reports</a>
+
+    <div class="side-bottom">Personal Finance<br>Management System</div>
+</aside>
+
+<main>
+<header>
+    <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p>Welcome back! Here's your financial overview.</p>
+    </div>
+    <button class="theme" id="themeBtn">☾ Theme</button>
+</header>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+    <div class="summary">
+        <div class="stat income">
+            <p>Total Income</p>
+            <h2 id="totalIncome">₹0</h2>
+            <span>Money received</span>
+        </div>
+        <div class="stat expense">
+            <p>Total Expenses</p>
+            <h2 id="totalExpense">₹0</h2>
+            <span>Money spent</span>
+        </div>
+        <div class="stat balance">
+            <p>Available Balance</p>
+            <h2 id="balance">₹0</h2>
+            <span>Current savings</span>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <h3>Recent Transactions</h3>
+            <div id="recentList"></div>
+            <button class="outline" onclick="window.location.href='transactions.html'">View All</button>
+        </div>
+
+        <div class="panel">
+            <h3>Expense Overview</h3>
+            <canvas id="dashChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel quick">
+        <h3>Quick Actions</h3>
+        <button onclick="window.location.href='add.html'">＋ Add Income / Expense</button>
+        <button class="outline" onclick="window.location.href='analytics.html'">View Analytics</button>
+    </div>
+</section>
+
+<footer>© 2026 FinTrack | Personal Finance Manager</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
